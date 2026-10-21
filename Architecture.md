@@ -4,4 +4,4 @@
 
 Keyboard layout repo: sources, build pipeline, and per-keyboard firmware/config variants.
 
-(Detailed content to be backfilled per sks-wiki backfill doctrine.)
+Detailed content is pending.
