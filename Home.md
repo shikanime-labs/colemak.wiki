@@ -15,3 +15,4 @@ Enable everything with `colemak.enable = true` or per-editor switches.
 ## Pages
 
 - [Architecture](Architecture) — layout and keymap design intent
+- [Maintenance](Maintenance) — Renovate-driven dependency updates and post-upgrade formatting
