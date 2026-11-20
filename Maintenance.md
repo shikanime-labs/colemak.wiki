@@ -27,3 +27,11 @@ Every update branch is reformatted automatically before it is pushed:
 `allowedCommands` is deliberately absent: Renovate reserves it for global
 configuration, so a repository-level entry is ignored (Renovate 44 enforces
 the scope and warns on every run). The setting was dropped in #54.
+
+## Bot PR Review Policy
+
+Bot-authored PRs — Renovate updates included — are led by the reviewer, not the
+author. Per [`AGENTS.md`](https://github.com/shikanime-labs/colemak/blob/main/AGENTS.md),
+the bot author never acts on review comments, so the reviewer applies the
+verdict at review time: merge clean PRs, fix or close broken ones, instead of
+commenting and waiting.
