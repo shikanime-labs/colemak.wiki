@@ -1,37 +1,24 @@
 <!-- owner: Automata | zone: technical | purpose: how colemak keeps its flake inputs and formatting current -->
 # Maintenance
 
+Canonical page: [docs/maintenance.md](https://github.com/shikanime-labs/colemak/blob/main/docs/maintenance.md) — this summary links there; the in-repo doc is the versioned source of truth.
+
 ## Dependency Updates
 
-Renovate drives dependency upkeep from `.github/renovate.json`:
+Renovate drives dependency upkeep from `.github/renovate.json`: extends
+`config:best-practices` and `security:openssf-scorecard`, with the `nix`
+manager enabled so every flake input gets update PRs. There is no
+`postUpgradeTasks` block — it was removed in
+[#66](https://github.com/shikanime-labs/colemak/pull/66) because the
+Mend-hosted Renovate app only runs post-upgrade commands on its global
+allowlist and `nix fmt` is not on it.
 
-- Extends `config:best-practices` and `security:openssf-scorecard`.
-- The `nix` manager is enabled, so flake inputs get update PRs.
+## Formatting
 
-## Post-Upgrade Formatting
-
-Every update branch is reformatted automatically before it is pushed:
-
-```json
-"postUpgradeTasks": {
-  "commands": ["nix fmt"],
-  "executionMode": "branch",
-  "fileFilters": ["**/*.nix"],
-  "installTools": { "nix": {} }
-}
-```
-
-`executionMode: branch` runs `nix fmt` once per branch (not per update), and
-`fileFilters` keeps the task scoped to Nix sources.
-
-`allowedCommands` is deliberately absent: Renovate reserves it for global
-configuration, so a repository-level entry is ignored (Renovate 44 enforces
-the scope and warns on every run). The setting was dropped in #54.
+Formatting is enforced locally through devlib-wired treefmt and git-hooks
+pre-commit hooks, and in CI by `nix flake check` on both architectures.
 
 ## Bot PR Review Policy
 
-Bot-authored PRs — Renovate updates included — are led by the reviewer, not the
-author. Per [`AGENTS.md`](https://github.com/shikanime-labs/colemak/blob/main/AGENTS.md),
-the bot author never acts on review comments, so the reviewer applies the
-verdict at review time: merge clean PRs, fix or close broken ones, instead of
-commenting and waiting.
+Bot-authored PRs are led by the reviewer: merge clean ones, fix or close
+broken ones, never comment-and-wait (see `AGENTS.md`).
