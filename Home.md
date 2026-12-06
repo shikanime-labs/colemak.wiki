@@ -17,3 +17,11 @@ switches.
 
 - [Architecture](Architecture) — layout and keymap design intent
 - [Maintenance](Maintenance) — Renovate-driven dependency updates and formatting; canonical page in `docs/maintenance.md`
+
+## Contribution
+
+Blank issues are disabled. Open issues through the
+[org issue templates](https://github.com/shikanime-labs/.github/tree/main/.github/ISSUE_TEMPLATE);
+usage questions go to
+[shikanime-labs/manifests Discussions](https://github.com/shikanime-labs/manifests/discussions)
+before an issue is opened.
